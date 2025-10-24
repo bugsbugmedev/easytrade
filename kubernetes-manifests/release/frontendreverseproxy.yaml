@@ -1,7 +1,9 @@
+# 1-deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: frontendreverseproxy
+  namespace: easytrade
 spec:
   selector:
     matchLabels:
@@ -24,12 +26,14 @@ spec:
             limits:
               memory: 100Mi
 ---
+# 2-service.yaml
 apiVersion: v1
 kind: Service
 metadata:
   name: frontendreverseproxy-easytrade
+  namespace: easytrade
 spec:
-  type: ClusterIP  # Changed from LoadBalancer
+  type: ClusterIP
   selector:
     app: frontendreverseproxy
   ports:
@@ -37,25 +41,43 @@ spec:
       port: 80
       targetPort: 80
 ---
-# IngressClass for EKS Auto Mode
+# 3-ingressclassparams.yaml
+apiVersion: eks.amazonaws.com/v1
+kind: IngressClassParams
+metadata:
+  name: alb
+spec:
+  scheme: internet-facing
+  subnets:
+    - subnet-0e5ee62066a61c3d6
+    - subnet-088c9f18ccbed3f55
+    - subnet-07aa12426cd6bddec
+    - subnet-00483c423473a0984
+    - subnet-0779572722c9aa095
+  # EKS Auto Mode will auto-discover subnets based on tags
+  # ipAddressType: ipv4  # optional, defaults to ipv4
+---
+# 4-ingressclass.yaml
 apiVersion: networking.k8s.io/v1
 kind: IngressClass
 metadata:
   name: alb
-  labels:
-    app.kubernetes.io/name: LoadBalancerController
+  annotations:
+    ingressclass.kubernetes.io/is-default-class: "true"
 spec:
   controller: eks.amazonaws.com/alb
+  parameters:
+    apiGroup: eks.amazonaws.com
+    kind: IngressClassParams
+    name: alb
 ---
-# Ingress to create ALB
+# 5-ingress.yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: frontendreverseproxy-ingress
-  annotations:
-    alb.ingress.kubernetes.io/scheme: internet-facing
-    alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/subnets: subnet-0e5ee62066a61c3d6,subnet-088c9f18ccbed3f55,subnet-07aa12426cd6bddec,subnet-00483c423473a0984,subnet-0779572722c9aa095
+  namespace: easytrade
+spec:
   ingressClassName: alb
   rules:
   - http:
