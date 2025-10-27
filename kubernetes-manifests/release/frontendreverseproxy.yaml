@@ -49,11 +49,12 @@ metadata:
 spec:
   scheme: internet-facing
   subnets:
-    - subnet-0e5ee62066a61c3d6
-    - subnet-088c9f18ccbed3f55
-    - subnet-07aa12426cd6bddec
-    - subnet-00483c423473a0984
-    - subnet-0779572722c9aa095
+    ids:
+      - subnet-0e5ee62066a61c3d6
+      - subnet-088c9f18ccbed3f55
+      - subnet-07aa12426cd6bddec
+      - subnet-00483c423473a0984
+      - subnet-0779572722c9aa095
   # EKS Auto Mode will auto-discover subnets based on tags
   # ipAddressType: ipv4  # optional, defaults to ipv4
 ---

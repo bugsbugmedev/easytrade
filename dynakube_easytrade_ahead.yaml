@@ -1,0 +1,54 @@
+apiVersion: v1
+data:
+  apiToken: ZHQwYzAxLlpBUEtaNFJTUFVBSktJRktFSVNPS1cyVy5DUFM1M1UyTFdCR0lPQkxZTjVHQ1ZEWFNVRkpYUFZCUVFWNE5aSFE0QTZRVEJBQVhaTDZZRE1YSTc0TlAzQ0lV
+  dataIngestToken: ZHQwYzAxLkZWRUE1UFQ2TzZQUEZHNUlSUTJYVzdQRi5PSlM3REpWWDRUT1VMVDJXN1lEMlUyMkdFUFZTUUU2RkZHUk42VVVQTVRBR09PTDREUEZWNE1ZQkNFS1pSU0Ra
+kind: Secret
+metadata:
+  name: eks-bottlerocket-k8s-2025-10-27-1761586940
+  namespace: dynatrace
+  labels:
+    dynatrace.com/created-by: "dynatrace.kubernetes"
+type: Opaque
+---
+apiVersion: dynatrace.com/v1beta5
+kind: DynaKube
+metadata:
+  name: eks-bottlerocket-k8s-2025-10-27-1761586940
+  namespace: dynatrace
+  labels:
+    dynatrace.com/created-by: "dynatrace.kubernetes"
+  annotations:
+    feature.dynatrace.com/k8s-app-enabled: "true"
+    feature.dynatrace.com/injection-readonly-volume: "true"
+# Link to api reference for further information: https://docs.dynatrace.com/docs/ingest-from/setup-on-k8s/reference/dynakube-parameters
+spec:
+  apiUrl: https://tjl16204.live.dynatrace.com/api
+  metadataEnrichment:
+    enabled: true
+  oneAgent:
+    applicationMonitoring: {}
+  activeGate:
+    capabilities:
+      - routing
+      - kubernetes-monitoring
+      - debugging
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1.5Gi
+      limits:
+        cpu: 1000m
+        memory: 1.5Gi
+  templates:
+    logMonitoring:
+      imageRef:
+        repository: public.ecr.aws/dynatrace/dynatrace-logmodule
+        tag: 1.325.47.20251022-093211
+  logMonitoring: {}
+  telemetryIngest:
+    protocols:
+      - jaeger
+      - otlp
+      - statsd
+      - zipkin
+    serviceName: telemetry-ingest
