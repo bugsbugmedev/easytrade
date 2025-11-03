@@ -4,7 +4,7 @@ data:
   dataIngestToken: ZHQwYzAxLkZWRUE1UFQ2TzZQUEZHNUlSUTJYVzdQRi5PSlM3REpWWDRUT1VMVDJXN1lEMlUyMkdFUFZTUUU2RkZHUk42VVVQTVRBR09PTDREUEZWNE1ZQkNFS1pSU0Ra
 kind: Secret
 metadata:
-  name: eks-bottlerocket-k8s-2025-10-27-1761586940
+  name: eks-bottlerocket-k8s-2025-10-27
   namespace: dynatrace
   labels:
     dynatrace.com/created-by: "dynatrace.kubernetes"
@@ -13,7 +13,7 @@ type: Opaque
 apiVersion: dynatrace.com/v1beta5
 kind: DynaKube
 metadata:
-  name: eks-bottlerocket-k8s-2025-10-27-1761586940
+  name: eks-bottlerocket-k8s-2025-10-27
   namespace: dynatrace
   labels:
     dynatrace.com/created-by: "dynatrace.kubernetes"
@@ -39,6 +39,7 @@ spec:
       limits:
         cpu: 1000m
         memory: 1.5Gi
+    useEphemeralVolume: true
   templates:
     logMonitoring:
       imageRef:

@@ -27,3 +27,4 @@ public class TradeRepositoryWithDbNotResponding(
         return task.Result;
     }
 }
+
